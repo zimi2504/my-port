@@ -40,7 +40,7 @@ export const projects: Project[] = [
         },
       ],
       outcome: [
-        '290+ commits delivered since April 2024.',
+        '2,320+ commits delivered since April 2024.',
         'Features shipped through a five-environment release pipeline.',
       ],
     },

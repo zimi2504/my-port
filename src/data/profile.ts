@@ -24,7 +24,7 @@ export const profile: Profile = {
   availability: 'Open to senior engineering roles',
   stats: [
     { value: '7+', label: 'years of experience' },
-    { value: '290+', label: 'commits on a nationwide POS system' },
+    { value: '2,320+', label: 'commits on a nationwide POS system' },
     { value: '5', label: 'release environments' },
   ],
 };

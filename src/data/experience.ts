@@ -8,7 +8,7 @@ export const experience: Job[] = [
     start: 'Mar 2024',
     end: 'Present',
     highlights: [
-      'Core contributor to Pos Retail Plus, the Angular and Electron point-of-sale system used at Pos Malaysia counters nationwide, delivering 290+ commits across stock management, courier, JPJ, payment and reporting modules.',
+      'Core contributor to Pos Retail Plus, the Angular and Electron point-of-sale system used at Pos Malaysia counters nationwide, delivering 2,320+ commits across stock management, courier, JPJ, payment and reporting modules.',
       'Redesigned the JPJ road-tax cart logic to process multiple transactions in one cart, and resolved partial-cancellation, subtotal and zero-amount payment edge cases in a regulated government-service flow.',
       'Built serialized stock reports, container stock, stock-take, stock-balancing and stock-return features with REST API integration; one of the two largest contributors to the stock-management module since joining.',
       'Expanded into Flutter on the Pos Malaysia consumer app: delivered Zakat bill payment with dynamic sub-biller fields, regex validation and localisation, backed by a 600-line unit test suite for providers, view models and models.',
