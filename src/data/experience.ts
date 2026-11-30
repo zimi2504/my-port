@@ -25,7 +25,6 @@ export const experience: Job[] = [
     start: 'Mar 2023',
     end: 'Mar 2024',
     highlights: [
-      // TODO: confirm these banking clients belong to this role. Your previous résumé listed them under Pos Malaysia.
       'Built and maintained responsive enterprise banking web applications in AngularJS for Hong Leong Bank and BCA Indonesia, working with cross-functional teams.',
       'Implemented data binding, directives and services, and integrated RESTful APIs with backend teams for reliable data flow.',
       'Profiled and debugged front-end code to improve performance and user experience.',
