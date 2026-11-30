@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+import type { Project } from '../../data/types';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+const cs = p.caseStudy;
+---
+
+<Base title={p.name} description={p.summary}>
+  <article class="case-study">
+    <p style="margin-top:2rem"><a href={url('#projects')}>← All projects</a></p>
+    <h1>{p.name}</h1>
+    <p class="meta">{p.context}{p.period && ` · ${p.period}`}</p>
+    <p>{p.summary}</p>
+    <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
+
+    {
+      p.confidential && (
+        <p class="note">
+          This is employer or client work. Source code, internal data and screenshots are confidential, so this page describes my
+          contribution and the technical approach only.
+        </p>
+      )
+    }
+
+    {
+      cs ? (
+        <>
+          <section>
+            <h2>Problem</h2>
+            <p>{cs.problem}</p>
+          </section>
+          <section>
+            <h2>My role</h2>
+            <p>{cs.role}</p>
+          </section>
+          <section>
+            <h2>Architecture</h2>
+            <ul>{cs.architecture.map((a) => <li>{a}</li>)}</ul>
+          </section>
+          <section>
+            <h2>Challenges and solutions</h2>
+            {cs.challenges.map((c) => (
+              <>
+                <h3>{c.title}</h3>
+                <p>{c.detail}</p>
+              </>
+            ))}
+          </section>
+          <section>
+            <h2>What I delivered</h2>
+            <ul>{[...p.highlights, ...cs.outcome].map((h) => <li>{h}</li>)}</ul>
+          </section>
+        </>
+      ) : (
+        <section>
+          <h2>What I delivered</h2>
+          <ul>{p.highlights.map((h) => <li>{h}</li>)}</ul>
+        </section>
+      )
+    }
+
+    {
+      p.links && p.links.length > 0 && (
+        <section>
+          <h2>Links</h2>
+          <ul>{p.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+        </section>
+      )
+    }
+  </article>
+</Base>

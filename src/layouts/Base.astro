@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Hides site navigation and footer, used by the printable résumé. */
+  bare?: boolean;
+}
+
+const { title, description = profile.summary, bare = false } = Astro.props;
+const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.headline}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body class={bare ? 'bare' : ''}>
+    {
+      !bare && (
+        <header class="site-header">
+          <nav class="container nav">
+            <a class="brand" href={url()}>{profile.name}</a>
+            <div class="nav-links">
+              <a href={url('#projects')}>Projects</a>
+              <a href={url('#experience')}>Experience</a>
+              <a href={url('resume')}>Résumé</a>
+              <a href={`mailto:${profile.email}`}>Contact</a>
+            </div>
+          </nav>
+        </header>
+      )
+    }
+    <main class={bare ? '' : 'container'}>
+      <slot />
+    </main>
+    {
+      !bare && (
+        <footer class="container site-footer">
+          <p>
+            © {new Date().getFullYear()} {profile.name}. Employer projects are described at a high level; no proprietary code,
+            data or screenshots are published.
+          </p>
+        </footer>
+      )
+    }
+  </body>
+</html>

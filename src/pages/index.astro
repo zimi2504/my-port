@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, skills, credentials, education, awards } from '../data/profile';
+import { experience } from '../data/experience';
+import { projects } from '../data/projects';
+import { url } from '../lib/url';
+
+const featured = projects.filter((p) => p.featured);
+const other = projects.filter((p) => !p.featured);
+---
+
+<Base>
+  <section class="hero">
+    <h1>{profile.name}</h1>
+    <p class="headline">{profile.headline}</p>
+    <p class="summary">{profile.summary}</p>
+    <div class="actions">
+      <a class="button primary" href={url('resume')}>View résumé</a>
+      <a class="button" href={`mailto:${profile.email}`}>{profile.email}</a>
+      {profile.links.map((l) => <a class="button" href={l.url} rel="noopener">{l.label}</a>)}
+    </div>
+    <p class="meta">{profile.location}{profile.showPhone && ` · ${profile.phone}`}</p>
+  </section>
+
+  <section id="projects">
+    <h2>Featured projects</h2>
+    <div class="grid">
+      {
+        featured.map((p) => (
+          <article class="card">
+            <h3>{p.name}</h3>
+            <p class="meta">{p.context}{p.period && ` · ${p.period}`}</p>
+            <p>{p.summary}</p>
+            <ul class="tags">{p.stack.slice(0, 6).map((s) => <li>{s}</li>)}</ul>
+            <a class="more" href={url(`projects/${p.slug}`)}>Read case study →</a>
+          </article>
+        ))
+      }
+    </div>
+
+    <h3 style="margin-top:2rem">Other work</h3>
+    <ul>
+      {
+        other.map((p) => (
+          <li>
+            <a href={url(`projects/${p.slug}`)}>{p.name}</a>: {p.summary}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      {
+        skills.map((g) => (
+          <div>
+            <h3>{g.category}</h3>
+            <ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    {
+      experience.map((job) => (
+        <div class="job">
+          <h3>{job.title}</h3>
+          <p class="meta">
+            {job.company}, {job.location} · {job.start} – {job.end}
+          </p>
+          <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section id="learning">
+    <h2>Certifications, education and awards</h2>
+    <ul>
+      {
+        credentials.map((c) => (
+          <li>
+            <strong>{c.name}</strong>, {c.issuer} ({c.status}{c.date && `, ${c.date}`})
+            {c.verifyUrl && <> · <a href={c.verifyUrl}>Verify</a></>}
+          </li>
+        ))
+      }
+      {education.map((e) => <li><strong>{e.degree}</strong>, {e.institution}, {e.period}</li>)}
+      {awards.map((a) => <li>{a}</li>)}
+    </ul>
+  </section>
+</Base>

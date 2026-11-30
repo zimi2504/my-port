@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, skills, credentials, education, awards } from '../data/profile';
+import { experience } from '../data/experience';
+import { projects } from '../data/projects';
+import { url } from '../lib/url';
+
+// SHOW_PHONE=true lets you export a private PDF with your phone number without publishing it on the website.
+const showPhone = profile.showPhone || import.meta.env.SHOW_PHONE === 'true';
+const resumeProjects = projects.filter((p) => p.onResume);
+const linkText = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
+const contact = [
+  profile.location,
+  showPhone ? profile.phone : null,
+  profile.email,
+  ...profile.links.map((l) => linkText(l.url)),
+].filter(Boolean);
+---
+
+<Base title="Résumé" bare>
+  <div class="print-bar">
+    <a href={url()}>← Portfolio</a>
+    <span>Use your browser's Print → Save as PDF (A4).</span>
+  </div>
+  <article class="resume">
+    <header>
+      <h1>{profile.name.toUpperCase()}</h1>
+      <p class="headline">{profile.headline}</p>
+      <p class="contact">{contact.join('  |  ')}</p>
+    </header>
+
+    <h2>Professional summary</h2>
+    <p>{profile.summary}</p>
+
+    <h2>Technical skills</h2>
+    {
+      skills.map((g) => (
+        <p class="skill-line">
+          <strong>{g.category}:</strong> {g.items.join(', ')}
+        </p>
+      ))
+    }
+
+    <h2>Professional experience</h2>
+    {
+      experience.map((job) => (
+        <div class="entry">
+          <div class="row">
+            <h3>{job.company}, {job.location}</h3>
+            <span>{job.start} – {job.end}</span>
+          </div>
+          <p class="sub">{job.title}</p>
+          <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>
+        </div>
+      ))
+    }
+
+    <h2>Selected projects</h2>
+    {
+      resumeProjects.map((p) => (
+        <div class="entry">
+          <div class="row">
+            <h3>{p.name}</h3>
+            <span>{p.period}</span>
+          </div>
+          <p class="sub">{p.context} · {p.stack.join(', ')}</p>
+          <ul>{p.highlights.map((h) => <li>{h}</li>)}</ul>
+        </div>
+      ))
+    }
+
+    <h2>Certifications</h2>
+    <ul>
+      {credentials.map((c) => <li>{c.name}, {c.issuer} ({c.status}{c.date && `, ${c.date}`})</li>)}
+    </ul>
+
+    <h2>Education</h2>
+    {
+      education.map((e) => (
+        <div class="row">
+          <p><strong>{e.degree}</strong>, {e.institution}</p>
+          <span>{e.period}</span>
+        </div>
+      ))
+    }
+
+    <h2>Awards</h2>
+    <ul>{awards.map((a) => <li>{a}</li>)}</ul>
+  </article>
+</Base>
