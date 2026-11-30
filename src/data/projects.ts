@@ -188,8 +188,8 @@ export const projects: Project[] = [
   {
     slug: 'admin-web-portal',
     name: 'Admin Web Portal',
-    context: 'Previous employer', // TODO: name the employer or client.
-    period: '', // TODO: add the year.
+    context: 'Pos Malaysia Berhad',
+    period: '', // TODO: add the year if you want it shown.
     stack: ['React', 'Node.js'],
     summary: 'Administrative portal for configuration, access management, monitoring and analytics.',
     highlights: [
@@ -203,8 +203,8 @@ export const projects: Project[] = [
   {
     slug: 'agent-web-portal',
     name: 'Agent Web Portal',
-    context: 'Previous employer', // TODO: name the employer or client.
-    period: '', // TODO: add the year.
+    context: 'Pos Malaysia Berhad',
+    period: '', // TODO: add the year if you want it shown.
     stack: ['React', 'JavaScript'],
     summary: 'Mobile-responsive field operations platform for task management, activity recording and data synchronisation.',
     highlights: ['Integrated backend synchronisation APIs and built offline-ready components for low-connectivity areas.'],

@@ -44,8 +44,7 @@ Search the code for `TODO` to find each one.
 
 - [ ] Add your LinkedIn and GitHub URLs in `src/data/profile.ts`.
 - [ ] Confirm the Hong Leong Bank and BCA Indonesia work belongs to Silverlake. Your previous résumé listed it under Pos Malaysia (`src/data/experience.ts`).
-- [ ] Confirm the Gelombang Digital end date (`src/data/experience.ts`).
-- [ ] Add the employer and year for the Admin and Agent Web Portals (`src/data/projects.ts`).
+- [ ] Optional: add the year for the Admin and Agent Web Portals (`src/data/projects.ts`).
 - [ ] Publish a sanitised copy of the Parcel SLA project in its own public repository and link it. Remove the AWS account ID, API URL, API key ID and resource names first.
 - [ ] Update the AWS certification status, date and verification link after you pass the exam.
 

@@ -59,7 +59,7 @@ export const experience: Job[] = [
     location: 'Selangor',
     title: 'UI/UX Designer',
     start: 'Jan 2019',
-    end: 'Sep 2019', // TODO: confirm end date. Your previous résumé only listed January 2019.
+    end: 'Sep 2019',
     highlights: [
       'Designed user experiences and mobile UI flows for prototype applications.',
       'Led creative direction for a startup project that won first place at UniMaker State Level.',
