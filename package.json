@@ -9,7 +9,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "resume:pdf": "bash scripts/resume-pdf.sh"
+    "resume:pdf": "bash scripts/resume-pdf.sh",
+    "og:image": "bash scripts/og-image.sh"
   },
   "dependencies": {
     "astro": "^7.4.13"

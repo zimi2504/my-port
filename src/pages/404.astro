@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Page not found">
+  <section class="shell not-found">
+    <p class="not-found-code">404</p>
+    <h1>Page not found</h1>
+    <p class="muted">The page you are looking for doesn't exist or has moved.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gradient" href={url()}><Icon name="arrow-left" /> Back to home</a>
+      <a class="btn btn-outline" href={url('resume')}><Icon name="file" /> View resume</a>
+    </div>
+  </section>
+</Base>

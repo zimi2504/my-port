@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Link-preview image template (1200x630). Edit, then run: npm run og:image -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+        color: #f1f5f9;
+        background:
+          radial-gradient(ellipse 60% 70% at 50% 0, rgb(56 189 248 / 0.22), transparent 70%),
+          radial-gradient(ellipse 45% 60% at 95% 100%, rgb(139 92 246 / 0.16), transparent 70%),
+          linear-gradient(to right, rgb(30 41 59 / 0.5) 1px, transparent 1px) 0 0 / 40px 40px,
+          linear-gradient(to bottom, rgb(30 41 59 / 0.5) 1px, transparent 1px) 0 0 / 40px 40px,
+          #0b0f19;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 96px;
+      }
+      .selection { position: relative; align-self: flex-start; padding: 10px 28px; border: 2px solid #38bdf8; margin-bottom: 32px; }
+      .handle { position: absolute; width: 14px; height: 14px; background: #0b0f19; border: 2px solid #38bdf8; }
+      .tl { top: -8px; left: -8px; } .tr { top: -8px; right: -8px; } .bl { bottom: -8px; left: -8px; } .br { bottom: -8px; right: -8px; }
+      h1 {
+        font-size: 88px; line-height: 1.1; font-weight: 800; letter-spacing: -3px;
+        background: linear-gradient(90deg, #f8fafc 30%, #7dd3fc);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .headline { font-size: 34px; font-weight: 500; color: #cbd5e1; margin-bottom: 20px; }
+      .tagline { font-size: 24px; line-height: 1.5; color: #94a3b8; max-width: 900px; }
+      .footer { position: absolute; left: 96px; right: 96px; bottom: 56px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; }
+      .url { color: #38bdf8; font-weight: 600; }
+      .chips { display: flex; gap: 12px; }
+      .chip { padding: 6px 16px; border-radius: 999px; background: #161e2e; border: 1px solid #273549; color: #cbd5e1; font-size: 18px; font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <div class="selection">
+      <span class="handle tl"></span><span class="handle tr"></span>
+      <span class="handle bl"></span><span class="handle br"></span>
+      <h1>Hazimi Muhammad</h1>
+    </div>
+    <p class="headline">Senior Software Engineer</p>
+    <p class="tagline">7+ years building enterprise web, desktop and mobile applications for logistics, banking, insurance and government.</p>
+    <div class="footer">
+      <div class="chips"><span class="chip">Angular</span><span class="chip">Flutter</span><span class="chip">AWS</span></div>
+      <span class="url">zimi2504.github.io/my-port</span>
+    </div>
+  </body>
+</html>

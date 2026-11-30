@@ -8,10 +8,10 @@ export const profile: Profile = {
   phone: '+60 14-804 1546',
   // The website is public. Keep this false unless you want the number visible to everyone.
   showPhone: false,
-  // TODO: add your real profile URLs. Links appear on both the website and the resume.
+  // Links appear on both the website and the resume.
   links: [
-    // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/your-profile' },
-    // { label: 'GitHub', url: 'https://github.com/your-username' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/hazimi-muhammad-675410162' },
+    // { label: 'GitHub', url: 'https://github.com/zimi2504' },
   ],
   summary:
     'Software engineer with 7+ years of experience building enterprise web, desktop and mobile applications for logistics, banking, insurance and government clients. ' +
@@ -75,6 +75,12 @@ export const credentials: Credential[] = [
     status: 'In preparation',
     // TODO: add the exam date once booked, then change status and add verifyUrl after you pass.
   },
+];
+
+// TODO: confirm these proficiency levels.
+export const languages: { name: string; level: string }[] = [
+  { name: 'Bahasa Melayu', level: 'Native' },
+  { name: 'English', level: 'Professional working proficiency' },
 ];
 
 export const awards: string[] = [

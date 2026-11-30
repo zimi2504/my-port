@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, skills, credentials, education, awards } from '../data/profile';
+import { profile, skills, credentials, education, awards, languages } from '../data/profile';
 import { experience } from '../data/experience';
 import { projects } from '../data/projects';
 import { url } from '../lib/url';
@@ -86,5 +86,8 @@ const contact = [
 
     <h2>Awards</h2>
     <ul>{awards.map((a) => <li>{a}</li>)}</ul>
+
+    <h2>Languages</h2>
+    <p>{languages.map((l) => `${l.name} (${l.level})`).join('  ·  ')}</p>
   </article>
 </Base>
