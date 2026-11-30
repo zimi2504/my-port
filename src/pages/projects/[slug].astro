@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
 import { projects } from '../../data/projects';
 import type { Project } from '../../data/types';
 import { url } from '../../lib/url';
@@ -14,67 +15,101 @@ interface Props {
 
 const { project: p } = Astro.props;
 const cs = p.caseStudy;
+const challengeIcons: IconName[] = ['layers', 'bolt', 'check'];
+const delivered = cs ? [...p.highlights, ...cs.outcome] : p.highlights;
 ---
 
-<Base title={p.name} description={p.summary}>
-  <article class="case-study">
-    <p style="margin-top:2rem"><a href={url('#projects')}>← All projects</a></p>
-    <h1>{p.name}</h1>
-    <p class="meta">{p.context}{p.period && ` · ${p.period}`}</p>
-    <p>{p.summary}</p>
-    <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
+<Base title={p.name} description={p.summary} active="projects">
+  <article class="narrow case">
+    <header class="case-head">
+      <a class="back" href={url('#projects')}><Icon name="arrow-left" /> Back to projects</a>
+
+      <div>
+        <div class="case-meta">
+          <span class="label">{p.context}</span>
+          {p.period && <><span class="sep" aria-hidden="true">·</span><span class="period">{p.period}</span></>}
+        </div>
+        <h1>{p.name}</h1>
+      </div>
+
+      <p class="case-summary">{p.summary}</p>
+      <ul class="chips">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+
+      {
+        p.confidential && (
+          <div class="panel notice" role="note">
+            <Icon name="lock" />
+            <p>
+              <strong>Confidential employer work:</strong> this page describes my contribution and the technical approach only.
+              Source code, internal endpoints, data and screenshots remain confidential to {p.context}.
+            </p>
+          </div>
+        )
+      }
+    </header>
 
     {
-      p.confidential && (
-        <p class="note">
-          This is employer or client work. Source code, internal data and screenshots are confidential, so this page describes my
-          contribution and the technical approach only.
-        </p>
-      )
-    }
-
-    {
-      cs ? (
+      cs && (
         <>
-          <section>
+          <section class="case-section reveal">
             <h2>Problem</h2>
             <p>{cs.problem}</p>
           </section>
-          <section>
+
+          <section class="case-section reveal">
             <h2>My role</h2>
             <p>{cs.role}</p>
           </section>
-          <section>
+
+          <section class="case-section reveal">
             <h2>Architecture</h2>
-            <ul>{cs.architecture.map((a) => <li>{a}</li>)}</ul>
+            <ul class="bullets">{cs.architecture.map((a) => <li>{a}</li>)}</ul>
+            {p.flow && (
+              <div class="panel flow">
+                <p class="flow-title">System flow</p>
+                <ol class="flow-steps">
+                  {p.flow.map((step) => (
+                    <li class="flow-step">
+                      <span class="label">{step.label}</span>
+                      <span class="t">{step.title}</span>
+                      <span class="d">{step.detail}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </section>
-          <section>
+
+          <section class="case-section reveal">
             <h2>Challenges and solutions</h2>
-            {cs.challenges.map((c) => (
-              <>
-                <h3>{c.title}</h3>
-                <p>{c.detail}</p>
-              </>
-            ))}
-          </section>
-          <section>
-            <h2>What I delivered</h2>
-            <ul>{[...p.highlights, ...cs.outcome].map((h) => <li>{h}</li>)}</ul>
+            <div class="challenge-grid">
+              {cs.challenges.map((c, i) => (
+                <article class="panel challenge">
+                  <header>
+                    <Icon name={challengeIcons[i % challengeIcons.length]} size={20} />
+                    <h3>{c.title}</h3>
+                  </header>
+                  <p>{c.detail}</p>
+                </article>
+              ))}
+            </div>
           </section>
         </>
-      ) : (
-        <section>
-          <h2>What I delivered</h2>
-          <ul>{p.highlights.map((h) => <li>{h}</li>)}</ul>
-        </section>
       )
     }
 
+    <section class="case-section reveal">
+      <h2>What I delivered</h2>
+      <ul class="bullets">{delivered.map((h) => <li>{h}</li>)}</ul>
+    </section>
+
     {
       p.links && p.links.length > 0 && (
-        <section>
+        <section class="case-section reveal">
           <h2>Links</h2>
-          <ul>{p.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+          <div class="links">
+            {p.links.map((l) => <a class="btn btn-outline btn-sm" href={l.url} rel="noopener"><Icon name="external" size={16} /> {l.label}</a>)}
+          </div>
         </section>
       )
     }

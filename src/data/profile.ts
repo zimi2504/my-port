@@ -18,6 +18,15 @@ export const profile: Profile = {
     'Specialises in Angular and TypeScript architecture, with production work in Flutter and hands-on AWS serverless development. ' +
     'Delivers complex payment, government-service and inventory workflows, writes automated tests for state management and business logic, ' +
     'ships through multi-environment CI/CD pipelines, and mentors developers on planning, code quality and delivery.',
+  tagline:
+    '7+ years building enterprise web, desktop and mobile applications for logistics, banking, insurance and government.',
+  // This badge is public. Your current employer can see it too; set to '' to hide it.
+  availability: 'Open to senior engineering roles',
+  stats: [
+    { value: '7+', label: 'years of experience' },
+    { value: '290+', label: 'commits on a nationwide POS system' },
+    { value: '5', label: 'release environments' },
+  ],
 };
 
 export const skills: SkillGroup[] = [
