@@ -33,7 +33,7 @@ const VISIBLE_BULLETS = 3;
     <p class="hero-headline">{profile.headline}</p>
     <p class="hero-tagline">{profile.tagline}</p>
     <div class="hero-actions">
-      <a class="btn btn-gradient" href={url('resume')}><Icon name="file" /> View résumé</a>
+      <a class="btn btn-gradient" href={url('resume')}><Icon name="file" /> View resume</a>
       <a class="btn btn-outline" href={`mailto:${profile.email}`}><Icon name="mail" /> Email me</a>
     </div>
     <dl class="stats">
@@ -190,7 +190,7 @@ const VISIBLE_BULLETS = 3;
       <p>I'm interested in senior engineering roles across web, mobile and cloud. The quickest way to reach me is email.</p>
       <div class="hero-actions">
         <a class="btn btn-gradient" href={`mailto:${profile.email}`}><Icon name="mail" /> {profile.email}</a>
-        <a class="btn btn-outline" href={url('resume')}><Icon name="file" /> Résumé</a>
+        <a class="btn btn-outline" href={url('resume')}><Icon name="file" /> Resume</a>
         {profile.links.map((l) => <a class="btn btn-outline" href={l.url} rel="noopener"><Icon name="external" /> {l.label}</a>)}
       </div>
     </div>

@@ -415,7 +415,7 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 }
 
 /* ==========================================================================
-   Printable, ATS-friendly résumé (intentionally plain)
+   Printable, ATS-friendly resume (intentionally plain)
    ========================================================================== */
 html:has(body.bare), body.bare { background: #fff; }
 .resume {

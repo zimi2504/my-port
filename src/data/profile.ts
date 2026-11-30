@@ -8,7 +8,7 @@ export const profile: Profile = {
   phone: '+60 14-804 1546',
   // The website is public. Keep this false unless you want the number visible to everyone.
   showPhone: false,
-  // TODO: add your real profile URLs. Links appear on both the website and the résumé.
+  // TODO: add your real profile URLs. Links appear on both the website and the resume.
   links: [
     // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/your-profile' },
     // { label: 'GitHub', url: 'https://github.com/your-username' },

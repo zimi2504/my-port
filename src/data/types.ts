@@ -36,7 +36,7 @@ export interface Project {
   period: string;
   stack: string[];
   summary: string;
-  /** Short bullets used on the résumé. */
+  /** Short bullets used on the resume. */
   highlights: string[];
   /** Optional longer case-study sections shown on the project page. */
   caseStudy?: {
@@ -54,7 +54,7 @@ export interface Project {
   /** Employer-owned work: describe it, but never publish its code, screenshots, or data. */
   confidential: boolean;
   featured: boolean;
-  /** Listed under 'Selected projects' on the résumé (employer work is already covered under experience). */
+  /** Listed under 'Selected projects' on the resume (employer work is already covered under experience). */
   onResume: boolean;
 }
 

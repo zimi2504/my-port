@@ -8,6 +8,6 @@ export default defineConfig({
   site: process.env.SITE_URL ?? 'https://example.github.io',
   base: process.env.BASE_PATH ?? '/',
   trailingSlash: 'ignore',
-  // Inline CSS so the résumé page renders correctly when printed to PDF from a local file.
+  // Inline CSS so the resume page renders correctly when printed to PDF from a local file.
   build: { inlineStylesheets: 'always' },
 });

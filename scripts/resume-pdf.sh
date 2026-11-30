@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a private résumé PDF that includes your phone number.
+# Builds a private resume PDF that includes your phone number.
 # Output: private/Hazimi-Muhammad-Resume.pdf (the private/ folder is git-ignored).
 set -euo pipefail
 

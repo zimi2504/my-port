@@ -1,6 +1,6 @@
-# Hazimi Muhammad · Portfolio and Résumé
+# Hazimi Muhammad · Portfolio and Resume
 
-Personal portfolio website and résumé, built with [Astro](https://astro.build). All content lives in typed data files, so the website, project case studies and printable résumé always stay in sync.
+Personal portfolio website and resume, built with [Astro](https://astro.build). All content lives in typed data files, so the website, project case studies and printable resume always stay in sync.
 
 ## Structure
 
@@ -8,15 +8,15 @@ Personal portfolio website and résumé, built with [Astro](https://astro.build)
 src/data/
   profile.ts       Name, headline, summary, contact, skills, education, certifications, awards
   experience.ts    Employment history
-  projects.ts      Projects and case studies (onResume controls the résumé "Selected projects")
+  projects.ts      Projects and case studies (onResume controls the resume "Selected projects")
 src/pages/
   index.astro              Home page: projects, skills, experience, certifications
   projects/[slug].astro    One case-study page per project
-  resume.astro             Printable, ATS-friendly résumé
+  resume.astro             Printable, ATS-friendly resume
 resume/
   cover-letter-template.md
 scripts/
-  resume-pdf.sh    Builds a private PDF résumé
+  resume-pdf.sh    Builds a private PDF resume
 ```
 
 ## Commands
