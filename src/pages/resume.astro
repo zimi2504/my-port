@@ -20,7 +20,10 @@ const contact = [
 <Base title="Resume" bare>
   <div class="print-bar">
     <a href={url()}>← Portfolio</a>
-    <span>Use your browser's Print → Save as PDF (A4).</span>
+    <div class="print-actions">
+      <span class="print-hint">Save as PDF (A4)</span>
+      <button id="print-resume" class="print-btn" type="button">Print / Save PDF</button>
+    </div>
   </div>
   <article class="resume">
     <header>
@@ -90,4 +93,10 @@ const contact = [
     <h2>Languages</h2>
     <p>{languages.map((l) => `${l.name} (${l.level})`).join('  ·  ')}</p>
   </article>
+
+  <script is:inline>
+    document.getElementById('print-resume')?.addEventListener('click', function () {
+      window.print();
+    });
+  </script>
 </Base>

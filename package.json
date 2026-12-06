@@ -9,8 +9,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "resume:pdf": "bash scripts/resume-pdf.sh",
-    "og:image": "bash scripts/og-image.sh"
+    "resume:pdf": "node scripts/render-chrome.mjs resume",
+    "og:image": "node scripts/render-chrome.mjs og"
   },
   "dependencies": {
     "astro": "^7.4.13"

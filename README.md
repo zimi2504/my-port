@@ -16,7 +16,7 @@ src/pages/
 resume/
   cover-letter-template.md
 scripts/
-  resume-pdf.sh    Builds a private PDF resume
+  render-chrome.mjs  Cross-platform PDF resume and OG image generator (Chrome/Edge)
 ```
 
 ## Commands

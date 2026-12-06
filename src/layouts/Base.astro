@@ -19,6 +19,24 @@ const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(url('og.png'), Astro.site).href;
 
+// Structured data for search engines (never includes private phone number).
+const personSchema = !bare
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      jobTitle: profile.headline,
+      description: profile.tagline,
+      email: `mailto:${profile.email}`,
+      url: Astro.site?.href ?? pageUrl,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: profile.location,
+      },
+      sameAs: profile.links.map((l) => l.url),
+    })
+  : null;
+
 const nav = [
   { label: 'Projects', href: url('#projects'), key: 'projects' },
   { label: 'Experience', href: url('#experience') },
@@ -55,6 +73,7 @@ const nav = [
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
           <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
           <script is:inline>document.documentElement.classList.add('js');</script>
+          {personSchema && <script type="application/ld+json" set:html={personSchema} />}
         </>
       )
     }
@@ -62,27 +81,30 @@ const nav = [
   <body class={bare ? 'bare' : 'site'}>
     {
       !bare && (
-        <header class="site-header">
-          <div class="shell nav">
-            <a class="brand" href={url('#top')}>{profile.name}</a>
-            <nav class="nav-links" aria-label="Primary navigation">
+        <>
+          <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+          <header class="site-header">
+            <div class="shell nav">
+              <a class="brand" href={url('#top')}>{profile.name}</a>
+              <nav class="nav-links" aria-label="Primary">
+                {nav.map((n) => <a href={n.href} class:list={{ active: !!active && n.key === active }}>{n.label}</a>)}
+              </nav>
+              <div class="nav-actions">
+                <a class="btn btn-primary btn-sm" href={url('#contact')}>Contact</a>
+                <button id="menu-toggle" class="icon-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+                  <Icon name="menu" size={20} />
+                </button>
+              </div>
+            </div>
+            <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
               {nav.map((n) => <a href={n.href} class:list={{ active: !!active && n.key === active }}>{n.label}</a>)}
             </nav>
-            <div class="nav-actions">
-              <a class="btn btn-primary btn-sm" href={url('#contact')}>Contact</a>
-              <button id="menu-toggle" class="icon-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-                <Icon name="menu" size={20} />
-              </button>
-            </div>
-          </div>
-          <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
-            {nav.map((n) => <a href={n.href} class:list={{ active: !!active && n.key === active }}>{n.label}</a>)}
-          </nav>
-        </header>
+          </header>
+        </>
       )
     }
 
-    {bare ? <slot /> : <main id="top"><slot /></main>}
+    {bare ? <slot /> : <main id="main-content" tabindex="-1"><slot /></main>}
 
     {
       !bare && (
@@ -92,7 +114,7 @@ const nav = [
               © {new Date().getFullYear()} {profile.name}. Employer projects are described at a high level; no proprietary
               code, data or screenshots are published.
             </p>
-            <nav class="footer-links" aria-label="Footer navigation">
+            <nav class="footer-links" aria-label="Footer">
               {nav.map((n) => <a href={n.href}>{n.label}</a>)}
               <a class="accent" href="#top">Back to top</a>
             </nav>
@@ -108,13 +130,23 @@ const nav = [
             var toggle = document.getElementById('menu-toggle');
             var menu = document.getElementById('mobile-menu');
             if (toggle && menu) {
+              function closeMenu() {
+                menu.setAttribute('hidden', '');
+                toggle.setAttribute('aria-expanded', 'false');
+              }
               toggle.addEventListener('click', function () {
                 var open = menu.hasAttribute('hidden');
-                if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+                if (open) menu.removeAttribute('hidden'); else closeMenu();
                 toggle.setAttribute('aria-expanded', String(open));
               });
               menu.addEventListener('click', function (e) {
-                if (e.target.tagName === 'A') { menu.setAttribute('hidden', ''); toggle.setAttribute('aria-expanded', 'false'); }
+                if (e.target.tagName === 'A') { closeMenu(); }
+              });
+              document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !menu.hasAttribute('hidden')) {
+                  closeMenu();
+                  toggle.focus();
+                }
               });
             }
 
